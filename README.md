@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Book Summarizer 📚
+A modern web application that generates AI-powered book summaries with customizable tones. Save your summaries locally and revisit them anytime!
 
-## Getting Started
+![Screenshot of the application](https://res.cloudinary.com/dpkihscr2/image/upload/v1755191468/book-summarizer_oesu7g.png)  
+*Screenshot of the application*
 
-First, run the development server:
+## Features ✨
+📖 Generate summaries from book titles or pasted content
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+🎨 Choose summary tone: Neutral, Casual, Academic, or Funny
+
+💾 Automatic local storage of your summary history
+
+⚡ Real-time summary generation using OpenAI API
+
+📱 Fully responsive design for all devices
+
+📚 Beautiful card-based UI with modern gradients
+
+## Technologies Used 🛠️
+Frontend: Next.js, React, TypeScript
+
+Styling: Tailwind CSS
+
+AI Integration: OpenAI GPT-4
+
+State Management: React Hooks
+
+Storage: Browser Local Storage
+
+## Setup Instructions 🚀
+Clone the repository:
+
+```
+bash
+git clone https://github.com/codes-sharan/ai-book-summarizer.git
+cd ai-book-summarizer
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Install dependencies:
+```
+bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+or
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+yarn install
+```
+Create a .env.local file in the root directory with your OpenAI API key:
 
-## Learn More
+```
+OPENAI_API_KEY=your_api_key_here
+```
+Run the development server:
+```
+bash
+npm run dev
+```
+ or
+```
+yarn dev
+```
+Open your browser and visit:
 
-To learn more about Next.js, take a look at the following resources:
+http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Usage Guide 📝
+Enter either a book title OR paste book content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Select your preferred summary tone
 
-## Deploy on Vercel
+Click "Generate Summary"
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+View your summary in the Latest Summary section
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Access previous summaries in the Recent Summaries sidebar
+
+## API Endpoint 🔌
+The app uses the following API route:
+
+ts
+// app/api/summarize/route.ts
+POST /api/summarize
+Request Body:
+```
+json
+{
+  "title": "Book Title",
+  "text": "Book content text...",
+  "tone": "neutral"
+}
+```
+Successful Response:
+```
+json
+{
+  "summary": "Generated summary text..."
+}
+```
+
+## Contributing 🤝
+Contributions are welcome! Please follow these steps:
+
+Fork the repository
+
+Create a new branch (git checkout -b feature/your-feature)
+
+Commit your changes (git commit -m 'Add some feature')
+
+Push to the branch (git push origin feature/your-feature)
+
+Open a pull request
+
+## License 📄
+This project is licensed under the MIT License - see the LICENSE file for details.
